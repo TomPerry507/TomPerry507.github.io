@@ -25,7 +25,7 @@ Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Use a local server. Openi
 | Colors and type | `css/styles.css` |
 | Theme, menu, resume check, card rendering | `js/main.js` |
 
-The first visit follows the operating system’s light or dark setting. The header control switches themes and remembers the choice in this browser.
+The first visit follows the operating system when it asks for a light or dark theme. If there is no saved choice and no system preference, the site uses light. The header control switches themes and remembers the choice in this browser.
 
 ### Contact — `data/site.json`
 
@@ -98,9 +98,6 @@ Site text is © 2026 Tom Perry. Third-party assets keep their own licenses. Do n
 
 | Asset | License | Where |
 | --- | --- | --- |
-| [Fraunces](https://github.com/undercasetype/Fraunces) | SIL Open Font License 1.1 | `assets/fonts/fraunces-*.woff2`, `assets/fonts/Fraunces-OFL.txt` |
-| [Inter](https://github.com/rsms/inter) | SIL Open Font License 1.1 | `assets/fonts/inter-latin.woff2`, `assets/fonts/Inter-OFL.txt` |
-| [IBM Plex Mono](https://github.com/IBM/plex) | SIL Open Font License 1.1 | `assets/fonts/ibmplexmono-*-latin.woff2`, `assets/fonts/IBMPlexMono-OFL.txt` |
 | [Lucide](https://github.com/lucide-icons/lucide) 0.468.0 (menu, close, sun, moon, arrow, mail, download) | ISC | Inlined in `index.html` and `js/main.js`. `assets/licenses/Lucide-ISC.txt` |
 | [Simple Icons](https://github.com/simple-icons/simple-icons) GitHub and LinkedIn paths | CC0 1.0 | `js/main.js`. `assets/licenses/Simple-Icons-CC0.txt` |
 | Figure PNGs from [chest-xray-pneumonia](https://github.com/TomPerry507/chest-xray-pneumonia) | MIT, © 2026 Tom Perry | `assets/figures/`. `LICENSE.txt` and `NOTICE.txt` in that folder |
@@ -108,4 +105,4 @@ Site text is © 2026 Tom Perry. Third-party assets keep their own licenses. Do n
 
 The favicon and the social preview image (`assets/og.png`) are original marks made for this site, not stock photos.
 
-Fonts are self-hosted (Latin subset). The page does not call Google Fonts, a form service, or an analytics host.
+Type is the system stack Helvetica Neue, Helvetica, Arial. The page does not load a webfont, a form service, or an analytics host.

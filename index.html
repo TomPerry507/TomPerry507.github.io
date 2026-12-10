@@ -7,7 +7,23 @@
   <meta name="description" content="Tom Perry works in imaging informatics and medical imaging AI, after 25 years making radiology and cardiology imaging systems work at enterprise scale.">
   <meta name="author" content="Tom Perry">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#131210" id="theme-color">
+  <meta name="theme-color" content="#e7eef3" id="theme-color">
+  <script>
+    (function () {
+      var theme = "light";
+      var colors = { light: "#e7eef3", dark: "#0c1e30" };
+      try {
+        if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+      } catch (e) {}
+      try {
+        var stored = localStorage.getItem("theme");
+        if (stored === "light" || stored === "dark") theme = stored;
+      } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.getElementById("theme-color");
+      if (meta) meta.setAttribute("content", colors[theme]);
+    })();
+  </script>
   <!-- Canonical and social URLs assume https://tomperry507.github.io/ — change them if the public URL differs. -->
   <link rel="canonical" href="https://tomperry507.github.io/">
   <meta property="og:title" content="Tom Perry — Imaging Informatics &amp; Medical Imaging AI">
@@ -28,8 +44,6 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/fraunces-roman-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <script type="application/ld+json" id="person-jsonld">
   {
@@ -44,19 +58,6 @@
   </script>
   <script>
     document.documentElement.classList.add("js");
-    (function () {
-      try {
-        var stored = localStorage.getItem("theme");
-        var theme = stored === "light" || stored === "dark"
-          ? stored
-          : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-        document.documentElement.setAttribute("data-theme", theme);
-        var meta = document.getElementById("theme-color");
-        if (meta) meta.setAttribute("content", theme === "light" ? "#f4f0e6" : "#131210");
-      } catch (e) {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
-    })();
   </script>
   <noscript>
     <style>
@@ -115,29 +116,21 @@
     </div>
   </header>
 
-  <p class="rail" aria-hidden="true">Radiology · Cardiology · On-prem AI</p>
-
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
-        <p class="kicker">Imaging informatics</p>
-        <h1 id="hero-title"><span class="given">Tom</span><span class="family">Perry</span></h1>
-        <p class="role">Imaging Informatics &amp; Medical Imaging AI</p>
+        <h1 id="hero-title">Tom Perry</h1>
+        <p class="role">Imaging informatics and medical imaging AI</p>
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="tagline">25 years making radiology and cardiology imaging systems work at enterprise scale, now building practical, on-premise AI for medical imaging.</p>
-            <a class="hero-link" href="#work">
-              Selected work
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 7h10v10"/>
-                <path d="M7 17 17 7"/>
-              </svg>
-            </a>
+            <p class="tagline">Enterprise radiology and cardiology imaging, and practical on-premise AI.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#chest-xray-pneumonia">View the X-ray project</a>
+              <a class="btn btn-ghost" href="#resume">Résumé</a>
+              <a class="btn btn-ghost" href="#contact">Contact</a>
+            </div>
           </div>
           <aside class="study" aria-labelledby="focus-label">
-            <svg class="crop-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M14 1.2H1.2V14 M86 1.2H98.8V14 M1.2 86V98.8H14 M98.8 86V98.8H86" fill="none" stroke="currentColor" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
-            </svg>
             <p class="study-kicker" id="focus-label">Current focus</p>
             <dl>
               <div>
@@ -159,7 +152,6 @@
             </dl>
           </aside>
         </div>
-        <p class="hero-base">Radiology · Cardiology · On-prem AI</p>
       </div>
     </section>
 

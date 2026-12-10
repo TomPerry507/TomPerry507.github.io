@@ -83,7 +83,7 @@
   function setupTheme() {
     var btn = document.getElementById("theme-toggle");
     var meta = document.getElementById("theme-color");
-    var colors = { dark: "#131210", light: "#f4f0e6" };
+    var colors = { dark: "#0c1e30", light: "#e7eef3" };
 
     function apply(theme, persist) {
       var next = theme === "light" ? "light" : "dark";
@@ -102,7 +102,7 @@
       }
     }
 
-    apply(document.documentElement.getAttribute("data-theme") || "dark", false);
+    apply(document.documentElement.getAttribute("data-theme") || "light", false);
 
     if (btn) {
       btn.addEventListener("click", function () {
@@ -111,7 +111,7 @@
       });
     }
 
-    var scheme = window.matchMedia("(prefers-color-scheme: light)");
+    var scheme = window.matchMedia("(prefers-color-scheme: dark)");
     var onScheme = function (event) {
       var stored = null;
       try {
@@ -120,7 +120,7 @@
         stored = "set";
       }
       if (stored === "light" || stored === "dark") return;
-      apply(event.matches ? "light" : "dark", false);
+      apply(event.matches ? "dark" : "light", false);
     };
     if (scheme.addEventListener) scheme.addEventListener("change", onScheme);
   }
@@ -433,15 +433,39 @@
     article.className = "project reveal" + (isFeatured ? " featured" : "") + (soon ? " soon" : "");
     var id = safeId(project.id);
     if (id) article.id = id;
-    if (soon) article.append(el("p", "status", ["Coming soon"]));
-    else if (isFeatured) article.append(el("p", "status", ["Featured"]));
-    article.append(el("h3", null, [project.title.trim()]));
+
+    var figures = !soon && Array.isArray(project.figures) ? project.figures.slice() : [];
+    if (isFeatured) {
+      var leadIndex = -1;
+      for (var i = 0; i < figures.length; i++) {
+        var src = figures[i] && typeof figures[i].src === "string" ? figures[i].src : "";
+        if (src.indexOf("gradcam_examples") !== -1) {
+          leadIndex = i;
+          break;
+        }
+      }
+      if (leadIndex >= 0) {
+        var lead = figureEl(figures[leadIndex]);
+        if (lead) {
+          lead.classList.remove("wide");
+          lead.classList.add("lead-figure");
+          article.append(lead);
+          figures.splice(leadIndex, 1);
+        }
+      }
+    }
+
+    var body = document.createElement("div");
+    body.className = "project-body";
+    if (soon) body.append(el("p", "status", ["Coming soon"]));
+    else if (isFeatured) body.append(el("p", "status", ["Featured"]));
+    body.append(el("h3", null, [project.title.trim()]));
 
     if (!soon && typeof project.disclaimer === "string" && project.disclaimer.trim()) {
-      article.append(disclaimerEl(project.disclaimer.trim()));
+      body.append(disclaimerEl(project.disclaimer.trim()));
     }
     if (typeof project.summary === "string" && project.summary.trim()) {
-      article.append(el("p", "summary", [project.summary.trim()]));
+      body.append(el("p", "summary", [project.summary.trim()]));
     }
     if (!soon && Array.isArray(project.features)) {
       var list = document.createElement("ul");
@@ -449,7 +473,7 @@
       project.features.forEach(function (item) {
         if (typeof item === "string" && item.trim()) list.append(el("li", null, [item.trim()]));
       });
-      if (list.childElementCount) article.append(list);
+      if (list.childElementCount) body.append(list);
     }
     if (!soon && Array.isArray(project.metrics)) {
       var dl = document.createElement("dl");
@@ -461,9 +485,9 @@
         dl.append(el("div", null, [el("dt", null, [metric.label.trim()]), el("dd", null, [value])]));
       });
       if (dl.childElementCount) {
-        article.append(dl);
+        body.append(dl);
         if (typeof project.testNote === "string" && project.testNote.trim()) {
-          article.append(el("p", "metrics-note", [project.testNote.trim()]));
+          body.append(el("p", "metrics-note", [project.testNote.trim()]));
         }
       }
     }
@@ -480,19 +504,20 @@
         usedPrimary = true;
         actions.append(actionLink(href, label, project.title.trim(), primary));
       });
-      if (actions.childElementCount) article.append(actions);
+      if (actions.childElementCount) body.append(actions);
     }
-    if (!soon && Array.isArray(project.figures)) {
+    if (figures.length) {
       var grid = document.createElement("div");
       grid.className = "figure-grid";
-      project.figures.forEach(function (fig) {
+      figures.forEach(function (fig) {
         var node = figureEl(fig || {});
         if (node) grid.append(node);
       });
-      if (grid.childElementCount) article.append(grid);
+      if (grid.childElementCount) body.append(grid);
     }
     var credit = attributionEl(project);
-    if (credit) article.append(credit);
+    if (credit) body.append(credit);
+    article.append(body);
     return article;
   }
 

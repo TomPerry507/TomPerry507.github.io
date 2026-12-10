@@ -1,0 +1,92 @@
+{
+  "_howToEdit": "Add an object to projects. status is \"published\" or \"coming-soon\". Set featured true on at most one published project. Links must be http(s) or an in-page hash. Figure src must be a relative path such as assets/figures/name.png with no .. segment. See README.md.",
+  "projects": [
+    {
+      "id": "chest-xray-pneumonia",
+      "title": "Chest X-ray Pneumonia Classifier",
+      "status": "published",
+      "featured": true,
+      "summary": "Transfer-learning MobileNetV3-Small on PneumoniaMNIST (CC BY 4.0, Kermany pediatric chest X-rays).",
+      "disclaimer": "Not for clinical use. A learning project and portfolio sample, not a medical device. It must not be used to diagnose, screen, triage, or make any decision about a patient.",
+      "features": [
+        "Grad-CAM heatmaps",
+        "DICOM loading with modality awareness (warns on CT)",
+        "Offline local demo"
+      ],
+      "testNote": "Official test set of 624 films",
+      "metrics": [
+        { "label": "Accuracy", "value": "0.947" },
+        { "label": "Sensitivity", "value": "0.974" },
+        { "label": "Specificity", "value": "0.902" },
+        { "label": "ROC-AUC", "value": "0.985" }
+      ],
+      "links": [
+        {
+          "label": "View on GitHub",
+          "href": "https://github.com/TomPerry507/chest-xray-pneumonia"
+        },
+        {
+          "label": "Open in Colab",
+          "href": "https://colab.research.google.com/github/TomPerry507/chest-xray-pneumonia/blob/main/notebooks/chest_xray_walkthrough.ipynb"
+        }
+      ],
+      "figures": [
+        {
+          "src": "assets/figures/gradcam_examples.png",
+          "width": 1267,
+          "height": 379,
+          "wide": true,
+          "alt": "Four pediatric chest X-ray examples with Grad-CAM heatmaps for the pneumonia class. Panel captions read: true normal, predicted normal, P(pneumonia) 0.00; true normal, predicted pneumonia, P(pneumonia) 1.00; true pneumonia, predicted normal, P(pneumonia) 0.12; true pneumonia, predicted pneumonia, P(pneumonia) 1.00.",
+          "caption": "Grad-CAM examples."
+        },
+        {
+          "src": "assets/figures/roc_curve.png",
+          "width": 569,
+          "height": 573,
+          "alt": "ROC curve titled Test set ROC. The legend shows ROC-AUC 0.985, a dashed chance line, and a marker at threshold 0.50.",
+          "caption": "ROC curve, official test set."
+        },
+        {
+          "src": "assets/figures/confusion_matrix.png",
+          "width": 599,
+          "height": 458,
+          "alt": "Confusion matrix titled Test set confusion matrix, comparing true and predicted labels for normal and pneumonia on the official test set.",
+          "caption": "Confusion matrix, official test set."
+        }
+      ],
+      "attribution": "Figures copied from the chest-xray-pneumonia repository (MIT, © 2026 Tom Perry). The films are pediatric chest X-rays from Kermany et al., via PneumoniaMNIST (CC BY 4.0).",
+      "credits": [
+        {
+          "label": "Repository",
+          "href": "https://github.com/TomPerry507/chest-xray-pneumonia"
+        },
+        {
+          "label": "MIT license",
+          "href": "https://github.com/TomPerry507/chest-xray-pneumonia/blob/main/LICENSE"
+        },
+        {
+          "label": "CC BY 4.0",
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "label": "Kermany et al., 2018",
+          "href": "https://doi.org/10.1016/j.cell.2018.02.010"
+        },
+        {
+          "label": "MedMNIST v2",
+          "href": "https://doi.org/10.1038/s41597-022-01721-8"
+        }
+      ]
+    },
+    {
+      "id": "external-validation",
+      "title": "External validation & modality gate",
+      "status": "coming-soon"
+    },
+    {
+      "id": "monai-segmentation",
+      "title": "MONAI segmentation",
+      "status": "coming-soon"
+    }
+  ]
+}

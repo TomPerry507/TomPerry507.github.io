@@ -1,0 +1,31 @@
+Figures in this folder were copied from a public repository so the
+portfolio can show them without hotlinking.
+
+Source
+  Tom Perry, chest-xray-pneumonia
+  https://github.com/TomPerry507/chest-xray-pneumonia
+  Files: docs/figures/gradcam_examples.png, roc_curve.png, confusion_matrix.png
+  Code and figure files: MIT License. See LICENSE.txt in this folder.
+  Copyright (c) 2026 Tom Perry
+
+The chest X-ray pixels inside gradcam_examples.png come from
+PneumoniaMNIST, licensed CC BY 4.0:
+  https://creativecommons.org/licenses/by/4.0/
+PneumoniaMNIST is a resized, center-cropped derivative of pediatric
+chest X-rays published by Kermany et al. Cite both papers if you
+reuse the figure:
+
+  Kermany, Daniel S. et al. "Identifying Medical Diagnoses and
+  Treatable Diseases by Image-Based Deep Learning." Cell 172, no. 5
+  (2018): 1122-1131.e9.
+  https://doi.org/10.1016/j.cell.2018.02.010
+
+  Yang, Jiancheng et al. "MedMNIST v2 — A large-scale lightweight
+  benchmark for 2D and 3D biomedical image classification."
+  Scientific Data 10, no. 1 (2023): 41.
+  https://doi.org/10.1038/s41597-022-01721-8
+
+roc_curve.png and confusion_matrix.png are charts produced by that
+repository. They are included under the same MIT license.
+
+Not for clinical use.

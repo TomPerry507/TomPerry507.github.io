@@ -1,0 +1,10 @@
+The GitHub and LinkedIn icon paths in js/main.js are from Simple Icons.
+
+Simple Icons — https://github.com/simple-icons/simple-icons
+License: CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The icon artwork is dedicated to the public domain. Simple Icons
+requests, but does not require, a credit. Names GitHub and LinkedIn
+remain trademarks of their owners; the paths are used here only to
+identify those profiles.

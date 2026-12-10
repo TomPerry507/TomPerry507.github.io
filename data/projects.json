@@ -33,10 +33,11 @@
       "figures": [
         {
           "src": "assets/figures/gradcam_examples.png",
+          "mobileSrc": "assets/figures/gradcam_single.png",
           "width": 1267,
           "height": 379,
           "wide": true,
-          "alt": "Four pediatric chest X-ray examples with Grad-CAM heatmaps for the pneumonia class. Panel captions read: true normal, predicted normal, P(pneumonia) 0.00; true normal, predicted pneumonia, P(pneumonia) 1.00; true pneumonia, predicted normal, P(pneumonia) 0.12; true pneumonia, predicted pneumonia, P(pneumonia) 1.00.",
+          "alt": "Grad-CAM heatmaps on pediatric chest X-rays for the pneumonia class. Wide screens show four examples. Narrow screens show the true-pneumonia, predicted-pneumonia panel, P(pneumonia) 1.00.",
           "caption": "Grad-CAM examples."
         },
         {
@@ -77,16 +78,6 @@
           "href": "https://doi.org/10.1038/s41597-022-01721-8"
         }
       ]
-    },
-    {
-      "id": "external-validation",
-      "title": "External validation & modality gate",
-      "status": "coming-soon"
-    },
-    {
-      "id": "monai-segmentation",
-      "title": "MONAI segmentation",
-      "status": "coming-soon"
     }
   ]
 }

@@ -295,7 +295,7 @@
       link.className = "btn btn-primary";
       link.href = path;
       link.setAttribute("download", "");
-      link.append(icon("download"), document.createTextNode("Download resume"));
+      link.append(icon("download"), document.createTextNode("Download résumé"));
       slot.replaceChildren(link);
     } catch (e) {
       /* keep “Resume available on request.” */
@@ -321,14 +321,24 @@
     if (!src) return null;
     var figure = document.createElement("figure");
     if (fig.wide === true) figure.className = "wide";
+    var mobile = safeAssetPath(fig.mobileSrc);
     var img = document.createElement("img");
     img.src = src;
     var alt = typeof fig.alt === "string" ? fig.alt.trim() : "";
     img.alt = alt || (typeof fig.caption === "string" ? fig.caption : "Project figure");
-    if (fig.width) img.width = Number(fig.width);
-    if (fig.height) img.height = Number(fig.height);
     img.decoding = "async";
-    figure.append(img);
+    if (mobile) {
+      var picture = document.createElement("picture");
+      var source = document.createElement("source");
+      source.media = "(max-width: 800px)";
+      source.srcset = mobile;
+      picture.append(source, img);
+      figure.append(picture);
+    } else {
+      if (fig.width) img.width = Number(fig.width);
+      if (fig.height) img.height = Number(fig.height);
+      figure.append(img);
+    }
     if (typeof fig.caption === "string" && fig.caption.trim()) {
       figure.append(el("figcaption", null, [fig.caption.trim()]));
     }

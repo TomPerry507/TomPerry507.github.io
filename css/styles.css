@@ -391,7 +391,31 @@ h2 {
   max-width: 40rem;
 }
 
+.about-points {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-points li {
+  position: relative;
+  padding: 0.55rem 0 0.55rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.about-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.95em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 .about-interests {
+  margin-top: 0.85rem;
   color: var(--muted);
 }
 
@@ -487,7 +511,14 @@ h2 {
   background: #ffffff;
 }
 
-.lead-figure img {
+.lead-figure picture,
+.figure-grid picture {
+  display: block;
+}
+
+.lead-figure img,
+.lead-figure picture img,
+.figure-grid picture img {
   display: block;
   width: 100%;
   height: auto;
@@ -810,10 +841,24 @@ address {
 .footer-inner {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
-  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.15rem;
+  margin: 0;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .footer-inner a {

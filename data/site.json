@@ -1,7 +1,7 @@
 {
   "_howToEdit": "Leave email empty to show “Email available on request.” Set it to a real address you control and the contact row becomes a mailto link. Set linkedin to a full https URL (https://www.linkedin.com/in/your-handle) to show that link. github and resume can stay as they are. See README.md.",
-  "email": "",
-  "linkedin": "",
+  "email": "tcp5071967@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/thomas-c-perry-jr-410471b",
   "github": "https://github.com/TomPerry507",
   "resume": "assets/resume.pdf"
 }

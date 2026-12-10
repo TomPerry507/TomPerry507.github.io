@@ -60,23 +60,15 @@ Optional fields used by the chest X-ray card: `disclaimer`, `features` (array of
 
 `href` values must be `http`, `https`, or an in-page hash such as `#work`. Figure `src` must be a relative path like `assets/figures/name.png`, with no `..` segment. Put a real `alt` on every figure.
 
-The two cards titled “External validation & modality gate” and “MONAI segmentation” are placeholders. Edit or replace them in this file.
+The Work section lists only published projects. Coming-soon entries are not on the page.
 
 A short note under Work is the no-JavaScript fallback in `index.html` (`<noscript>`). Update that sentence if the featured project’s GitHub link changes.
 
 The chest X-ray project is a portfolio sample. **Not for clinical use.**
 
-## Add the resume PDF
+## Resume
 
-`assets/resume.pdf` is a **placeholder**, not a resume. Opening it shows that, and the file contains the marker `RESUME_PLACEHOLDER_NOT_A_RESUME`. While that marker is present, the Resume section says **Resume available on request.** `assets/RESUME_PLACEHOLDER.txt` says the same thing in plain text.
-
-1. Export your PDF.
-2. Replace `assets/resume.pdf` with it (same filename, unless you change `resume` in `data/site.json`).
-3. Reload the site.
-
-Your PDF will not contain that marker, so the section shows **Download resume**. If the file is missing, or the server returns a web page instead of a PDF, the section keeps **Resume available on request.** The button is not shown until a real file is in place, so it does not link to a 404.
-
-Leave `RESUME_PLACEHOLDER.txt` in place.
+`assets/resume.pdf` is generated from `resume/resume.html`. The Résumé section shows **Download résumé** when that file is a real PDF and does not contain the old placeholder marker.
 
 ## Deploy to GitHub Pages
 

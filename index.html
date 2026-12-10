@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tom Perry — Imaging Informatics &amp; Medical Imaging AI</title>
-  <meta name="description" content="Tom Perry works in imaging informatics and medical imaging AI. He administers enterprise PACS across about 80 hospitals and builds practical, on-premise models, including an open-data chest X-ray classifier.">
+  <meta name="description" content="Tom Perry administers enterprise imaging across about 80 hospitals and publishes open-source medical imaging AI, including a chest X-ray classifier.">
   <meta name="author" content="Tom Perry">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0c1e30">
   <!-- Canonical and social URLs assume https://tomperry507.github.io/ — change them if the public URL differs. -->
   <link rel="canonical" href="https://tomperry507.github.io/">
   <meta property="og:title" content="Tom Perry — Imaging Informatics &amp; Medical Imaging AI">
-  <meta property="og:description" content="Enterprise radiology and cardiology PACS across about 80 hospitals, and practical on-premise AI, including an open-data chest X-ray classifier.">
+  <meta property="og:description" content="Enterprise imaging across about 80 hospitals, and open-source medical imaging AI, including a chest X-ray classifier.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tomperry507.github.io/">
   <meta property="og:image" content="https://tomperry507.github.io/assets/og.png">
@@ -22,7 +22,7 @@
   <meta property="og:site_name" content="Tom Perry">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tom Perry — Imaging Informatics &amp; Medical Imaging AI">
-  <meta name="twitter:description" content="Enterprise radiology and cardiology PACS across about 80 hospitals, and practical on-premise AI, including an open-data chest X-ray classifier.">
+  <meta name="twitter:description" content="Enterprise imaging across about 80 hospitals, and open-source medical imaging AI, including a chest X-ray classifier.">
   <meta name="twitter:image" content="https://tomperry507.github.io/assets/og.png">
   <meta name="twitter:image:alt" content="Tom Perry — Imaging Informatics and Medical Imaging AI">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
     "name": "Tom Perry",
     "jobTitle": "Imaging Informatics & Medical Imaging AI",
     "url": "https://tomperry507.github.io/",
-    "description": "Tom Perry works in imaging informatics and medical imaging AI. He administers enterprise PACS across about 80 hospitals and builds practical, on-premise models, including an open-data chest X-ray classifier.",
+    "description": "Tom Perry administers enterprise imaging across about 80 hospitals and publishes open-source medical imaging AI, including a chest X-ray classifier.",
     "sameAs": ["https://github.com/TomPerry507"]
   }
   </script>
@@ -89,10 +89,10 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
         <h1 id="hero-title">Tom Perry</h1>
-        <p class="role">Imaging informatics and medical imaging AI</p>
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="tagline">Enterprise radiology and cardiology imaging, and practical on-premise AI.</p>
+            <p class="role">Enterprise Imaging &amp; Clinical AI Implementation Lead</p>
+            <div class="hero-grid">
+              <div class="hero-copy">
+                <p class="tagline">Imaging informatics · medical imaging AI</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#chest-xray-pneumonia">View the X-ray project</a>
               <a class="btn btn-ghost" href="#resume">Résumé</a>
@@ -132,42 +132,34 @@
         </header>
         <div class="about-layout">
           <div class="about-copy prose">
-            <p class="about-lead">He trained a MobileNetV3-Small from ImageNet weights on PneumoniaMNIST, the public 224×224 pediatric chest X-ray set (CC BY 4.0). On the official test split — 624 films, unused when the epoch and the threshold were chosen — a pneumonia cutoff of 0.50 reaches accuracy 0.947, sensitivity 0.974, specificity 0.902, and ROC-AUC 0.985.</p>
-            <p>The splits are the published ones: 4,708 training films (1,214 normal, 3,494 pneumonia), 524 validation, and 624 test. MedMNIST had center-cropped each film to the short side and resized it. He kept that crop, did not flip films left to right, and did not resample the classes. About three quarters of the training films are pneumonia, so the loss weights a normal film higher, about 1.94 against 0.67.</p>
-            <p>Grad-CAM for the pneumonia class is a 7×7 grid stretched over the film: a check on where the score moved, not a diagnosis. The same path is in a Colab notebook in the public repository, next to the checkpoint and the test figures. It is a learning project, not a medical device, and not a claim of a career in machine-learning engineering.</p>
-            <p>He also built an on-premises prototype that processed about 1,500 exams before that program was cancelled. Under both efforts is the systems work: he administers radiology and cardiology PACS, including Merge PACS, across about 80 hospitals.</p>
+            <p class="about-lead">He administers enterprise imaging systems remotely across about 80 hospitals, and he publishes open-source medical imaging AI.</p>
+            <ul class="about-points">
+              <li>He leads imaging-system implementation projects and is the tier-2 subject matter expert for PACS, VNA, CVIS, voice recognition, and HL7/DICOM interfaces.</li>
+              <li>He moved from radiologic technologist and vascular ultrasound technologist to PACS administrator, then enterprise imaging lead.</li>
+              <li>He built and managed an anonymized exam pipeline supporting IBM Watson Health AI algorithm development.</li>
+              <li>His open-source chest X-ray pneumonia classifier uses MobileNetV3-Small on PneumoniaMNIST, with test ROC-AUC 0.985, Grad-CAM, and a Colab notebook.</li>
+              <li>He performed PACS readiness assessments for the public health systems of Belize (PAHO) and Nepal (RAD-AID / SIIM Global Ambassador), and was technical adviser to PAHO in Trinidad and Tobago.</li>
+            </ul>
             <p class="about-interests">Away from the archive: ceramics and raku firing, including a kiln he is converting to gas, plus travel and strength training.</p>
           </div>
           <aside class="about-facts" aria-label="Highlights">
-            <h3>From the test set</h3>
+            <h3>Imaging work</h3>
             <dl>
               <div>
-                <dt>Accuracy</dt>
-                <dd>0.947</dd>
+                <dt>Hospitals</dt>
+                <dd>About 80</dd>
               </div>
               <div>
-                <dt>Sensitivity</dt>
-                <dd>0.974</dd>
+                <dt>Pipeline</dt>
+                <dd>IBM Watson Health anonymized exams</dd>
               </div>
               <div>
-                <dt>Specificity</dt>
-                <dd>0.902</dd>
+                <dt>Assessments</dt>
+                <dd>Belize, Nepal, Trinidad and Tobago</dd>
               </div>
               <div>
-                <dt>ROC-AUC</dt>
-                <dd>0.985</dd>
-              </div>
-              <div>
-                <dt>Test films</dt>
-                <dd>624</dd>
-              </div>
-              <div>
-                <dt>PACS</dt>
-                <dd>About 80 hospitals</dd>
-              </div>
-              <div>
-                <dt>On-prem run</dt>
-                <dd>About 1,500 exams</dd>
+                <dt>Standards</dt>
+                <dd>HL7, DICOM, and VNA</dd>
               </div>
             </dl>
           </aside>
@@ -256,6 +248,14 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>© 2026 Tom Perry</p>
+      <p class="footer-links">
+        <a href="mailto:tcp5071967@gmail.com">tcp5071967@gmail.com</a>
+        <a href="https://www.linkedin.com/in/thomas-c-perry-jr-410471b" target="_blank" rel="me noopener noreferrer">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/TomPerry507" target="_blank" rel="me noopener noreferrer">GitHub</a>
+      </p>
       <a href="#top">Back to top</a>
     </div>
   </footer>

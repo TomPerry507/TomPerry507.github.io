@@ -23,9 +23,9 @@ Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Use a local server. Openi
 | Email, LinkedIn, GitHub, resume path | `data/site.json` |
 | Project cards, metrics, figures, links | `data/projects.json` |
 | Colors and type | `css/styles.css` |
-| Theme, menu, resume check, card rendering | `js/main.js` |
+| Menu, resume check, card rendering | `js/main.js` |
 
-The first visit follows the operating system when it asks for a light or dark theme. If there is no saved choice and no system preference, the site uses light. The header control switches themes and remembers the choice in this browser.
+The site is dark only. There is no theme control.
 
 ### Contact — `data/site.json`
 

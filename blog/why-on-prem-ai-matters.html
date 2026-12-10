@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why on-prem AI matters in radiology — Tom Perry</title>
+  <meta name="description" content="Sample post. A placeholder note on keeping imaging AI inside the hospital network. Not medical advice.">
+  <meta name="author" content="Tom Perry">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0c1e30">
+  <link rel="canonical" href="https://tomperry507.github.io/blog/why-on-prem-ai-matters.html">
+  <meta property="og:title" content="Why on-prem AI matters in radiology">
+  <meta property="og:description" content="Sample post. A placeholder note on keeping imaging AI inside the hospital network.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tomperry507.github.io/blog/why-on-prem-ai-matters.html">
+  <meta property="og:image" content="https://tomperry507.github.io/assets/og.png">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="blog.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <noscript>
+    <style>
+      @media (max-width: 800px) {
+        .site-nav { display: flex !important; flex-direction: column; flex-basis: 100%; }
+        .nav-toggle { display: none !important; }
+      }
+    </style>
+  </noscript>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M8 5h6M5 8v6M24 5h-6M27 8v6M8 27h6M5 24v-6M24 27h-6M27 24v-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          <circle class="mark-dot" cx="16" cy="16" r="2.15"/>
+        </svg>
+        <span>Tom Perry</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../#about">About</a>
+        <a href="../#work">Work</a>
+        <a href="../#resume">Resume</a>
+        <a href="./" aria-current="page">Blog</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="12" y2="12"/>
+          <line x1="4" x2="20" y1="6" y2="6"/>
+          <line x1="4" x2="20" y1="18" y2="18"/>
+        </svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="blog-page" tabindex="-1">
+    <article class="wrap">
+      <p class="back-link-wrap"><a class="back-link" href="./">Back to the blog</a></p>
+      <header class="post-header">
+        <h1 class="post-title">Why on-prem AI matters in radiology</h1>
+        <p class="post-meta article-meta"><time datetime="2026-12-03">December 3, 2026</time> · 1 min read · <span class="sample-flag">Sample</span></p>
+        <p class="sample-banner">Sample post. Placeholder writing for the blog template, not a finished article and not medical advice.</p>
+      </header>
+      <div class="post-body">
+        <p>A chest film is already inside a tightly run archive. A model that needs to upload that film to answer a question is a model the archive should refuse.</p>
+        <h2>The network boundary</h2>
+        <p>PACS administration is a lesson in where data is allowed to go. An on-premise score uses the same boundary: weights on disk, pixels that never leave, and a log that names the model version and the image it saw.</p>
+        <ul>
+          <li>Inference runs on a machine the hospital already operates.</li>
+          <li>A public demo link that uploads the file is a different product.</li>
+          <li>The interesting failure is a confident score on the wrong modality, such as a CT slice handed to a chest X-ray model.</li>
+        </ul>
+        <h2>A short checklist</h2>
+        <p>This list is a sample, not a deployment plan. A real note would name the checks the code actually performs.</p>
+        <ol>
+          <li>Read modality before scoring, and say so when it is not a radiograph.</li>
+          <li>Keep the checkpoint local. <code>models/pneumonia_mobilenet.pt</code> in the open project is the pattern, not a hospital install.</li>
+          <li>Treat the threshold as a written choice, made before anyone looks at the held-out set.</li>
+        </ol>
+        <blockquote>
+          <p>Local is not a slogan. It is the difference between a file the archive already trusts and a request it should not send.</p>
+        </blockquote>
+        <p>The open chest X-ray repository is the public version of that idea: a notebook, a checkpoint, and a demo that does not call a cloud model. Replacing this sample means describing one of those pieces in the author’s own sentences.</p>
+      </div>
+      <nav class="post-pager" aria-label="More posts">
+        <a class="pager-link next" href="building-a-pneumonia-classifier.html">
+          <span class="pager-label">Next</span>
+          <span class="pager-title">Building a pneumonia classifier with open data</span>
+        </a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Tom Perry</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+  <script src="blog.js" defer></script>
+</body>
+</html>

@@ -80,51 +80,6 @@
     return el("span", "sr-only", [text]);
   }
 
-  function setupTheme() {
-    var btn = document.getElementById("theme-toggle");
-    var meta = document.getElementById("theme-color");
-    var colors = { dark: "#0c1e30", light: "#e7eef3" };
-
-    function apply(theme, persist) {
-      var next = theme === "light" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      if (meta) meta.setAttribute("content", colors[next]);
-      if (persist) {
-        try {
-          localStorage.setItem("theme", next);
-        } catch (e) {
-          /* storage can be blocked; the choice still applies for this view */
-        }
-      }
-      if (btn) {
-        var going = next === "dark" ? "light" : "dark";
-        btn.setAttribute("aria-label", "Switch to " + going + " theme");
-      }
-    }
-
-    apply(document.documentElement.getAttribute("data-theme") || "light", false);
-
-    if (btn) {
-      btn.addEventListener("click", function () {
-        var current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-        apply(current === "dark" ? "light" : "dark", true);
-      });
-    }
-
-    var scheme = window.matchMedia("(prefers-color-scheme: dark)");
-    var onScheme = function (event) {
-      var stored = null;
-      try {
-        stored = localStorage.getItem("theme");
-      } catch (e) {
-        stored = "set";
-      }
-      if (stored === "light" || stored === "dark") return;
-      apply(event.matches ? "dark" : "light", false);
-    };
-    if (scheme.addEventListener) scheme.addEventListener("change", onScheme);
-  }
-
   function setupNav() {
     var nav = document.getElementById("site-nav");
     var toggle = document.getElementById("nav-toggle");
@@ -564,7 +519,6 @@
   }
 
   async function init() {
-    setupTheme();
     setupNav();
     setupReveal();
     setupSpy();

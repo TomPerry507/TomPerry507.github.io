@@ -1,23 +1,6 @@
 /* Tom Perry portfolio. The 800px breakpoint is shared with js/main.js. */
 
 :root {
-  color-scheme: light;
-  --bg: #e7eef3;
-  --bg-raised: #ffffff;
-  --line: #c5d3de;
-  --line-strong: #5f7d93;
-  --text: #12263a;
-  --muted: #3d5568;
-  --accent: #0a4e5c;
-  --accent-ink: #ffffff;
-  --grid: #d5e1ea;
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --wrap: min(1080px, calc(100% - 2.5rem));
-  --header: 4.25rem;
-  --radius: 14px;
-}
-
-:root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0c1e30;
   --bg-raised: #153049;
@@ -28,6 +11,10 @@
   --accent: #7ee0d2;
   --accent-ink: #062229;
   --grid: #16324a;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --wrap: min(1080px, calc(100% - 2.5rem));
+  --header: 4.25rem;
+  --radius: 14px;
 }
 
 *,
@@ -53,9 +40,6 @@ body {
   line-height: 1.6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-}
-
-[data-theme="dark"] body {
   -webkit-font-smoothing: antialiased;
 }
 
@@ -248,18 +232,6 @@ code {
   display: block;
 }
 
-.theme-toggle .icon-moon {
-  display: none;
-}
-
-[data-theme="light"] .theme-toggle .icon-sun {
-  display: none;
-}
-
-[data-theme="light"] .theme-toggle .icon-moon {
-  display: block;
-}
-
 .hero {
   position: relative;
 }
@@ -407,15 +379,58 @@ h2 {
 
 .about-layout {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
+  align-items: start;
 }
 
 .about-lead {
   font-weight: 700;
-  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
   letter-spacing: -0.03em;
-  line-height: 1.2;
-  max-width: 18ch;
+  line-height: 1.3;
+  max-width: 40rem;
+}
+
+.about-interests {
+  color: var(--muted);
+}
+
+.about-facts {
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raised);
+  border-radius: var(--radius);
+  padding: 0.85rem 1.05rem 0.35rem;
+}
+
+.about-facts h3 {
+  margin: 0 0 0.15rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.about-facts dl {
+  margin: 0;
+}
+
+.about-facts dl > div {
+  display: grid;
+  grid-template-columns: 7.25rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: baseline;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.about-facts dt {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.about-facts dd {
+  margin: 0;
+  font-weight: 700;
 }
 
 .prose {
@@ -860,9 +875,8 @@ address {
 
 @media (min-width: 860px) {
   .about-layout {
-    grid-template-columns: minmax(11rem, 0.7fr) minmax(0, 1.3fr);
-    gap: 2.5rem;
-    align-items: start;
+    grid-template-columns: minmax(0, 1.45fr) minmax(15.5rem, 0.72fr);
+    gap: 2rem;
   }
 }
 
@@ -884,12 +898,8 @@ address {
     margin-right: auto;
   }
 
-  .theme-toggle {
-    order: 2;
-  }
-
   .nav-toggle {
-    order: 3;
+    order: 2;
   }
 
   .site-nav {
@@ -995,7 +1005,6 @@ address {
 @media print {
   .site-header,
   .skip,
-  .theme-toggle,
   .nav-toggle,
   .hero-actions {
     display: none !important;

@@ -4,30 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tom Perry — Imaging Informatics &amp; Medical Imaging AI</title>
-  <meta name="description" content="Tom Perry works in imaging informatics and medical imaging AI, after 25 years making radiology and cardiology imaging systems work at enterprise scale.">
+  <meta name="description" content="Tom Perry works in imaging informatics and medical imaging AI. He administers enterprise PACS across about 80 hospitals and builds practical, on-premise models, including an open-data chest X-ray classifier.">
   <meta name="author" content="Tom Perry">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#e7eef3" id="theme-color">
-  <script>
-    (function () {
-      var theme = "light";
-      var colors = { light: "#e7eef3", dark: "#0c1e30" };
-      try {
-        if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
-      } catch (e) {}
-      try {
-        var stored = localStorage.getItem("theme");
-        if (stored === "light" || stored === "dark") theme = stored;
-      } catch (e) {}
-      document.documentElement.setAttribute("data-theme", theme);
-      var meta = document.getElementById("theme-color");
-      if (meta) meta.setAttribute("content", colors[theme]);
-    })();
-  </script>
+  <meta name="theme-color" content="#0c1e30">
   <!-- Canonical and social URLs assume https://tomperry507.github.io/ — change them if the public URL differs. -->
   <link rel="canonical" href="https://tomperry507.github.io/">
   <meta property="og:title" content="Tom Perry — Imaging Informatics &amp; Medical Imaging AI">
-  <meta property="og:description" content="25 years making radiology and cardiology imaging systems work at enterprise scale, now building practical, on-premise AI for medical imaging.">
+  <meta property="og:description" content="Enterprise radiology and cardiology PACS across about 80 hospitals, and practical on-premise AI, including an open-data chest X-ray classifier.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tomperry507.github.io/">
   <meta property="og:image" content="https://tomperry507.github.io/assets/og.png">
@@ -38,7 +22,7 @@
   <meta property="og:site_name" content="Tom Perry">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tom Perry — Imaging Informatics &amp; Medical Imaging AI">
-  <meta name="twitter:description" content="25 years making radiology and cardiology imaging systems work at enterprise scale, now building practical, on-premise AI for medical imaging.">
+  <meta name="twitter:description" content="Enterprise radiology and cardiology PACS across about 80 hospitals, and practical on-premise AI, including an open-data chest X-ray classifier.">
   <meta name="twitter:image" content="https://tomperry507.github.io/assets/og.png">
   <meta name="twitter:image:alt" content="Tom Perry — Imaging Informatics and Medical Imaging AI">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -52,7 +36,7 @@
     "name": "Tom Perry",
     "jobTitle": "Imaging Informatics & Medical Imaging AI",
     "url": "https://tomperry507.github.io/",
-    "description": "Tom Perry works in imaging informatics and medical imaging AI, after 25 years making radiology and cardiology imaging systems work at enterprise scale.",
+    "description": "Tom Perry works in imaging informatics and medical imaging AI. He administers enterprise PACS across about 80 hospitals and builds practical, on-premise models, including an open-data chest X-ray classifier.",
     "sameAs": ["https://github.com/TomPerry507"]
   }
   </script>
@@ -83,24 +67,9 @@
         <a href="#about">About</a>
         <a href="#work">Work</a>
         <a href="#resume">Resume</a>
+        <a href="blog/">Blog</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
-        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2"/>
-          <path d="M12 20v2"/>
-          <path d="m4.93 4.93 1.41 1.41"/>
-          <path d="m17.66 17.66 1.41 1.41"/>
-          <path d="M2 12h2"/>
-          <path d="M20 12h2"/>
-          <path d="m6.34 17.66-1.41 1.41"/>
-          <path d="m19.07 4.93-1.41 1.41"/>
-        </svg>
-        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-        </svg>
-      </button>
       <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="4" x2="20" y1="12" y2="12"/>
@@ -162,11 +131,46 @@
           <h2>About</h2>
         </header>
         <div class="about-layout">
-          <p class="about-lead">About 25 years in imaging IT.</p>
-          <div class="prose">
-            <p>He administers radiology and cardiology PACS, including Merge PACS, at enterprise scale across roughly 80 hospitals for a large multi-hospital health system.</p>
-            <p>He previously led an on-premises AI prototype that processed about 1,500 exams. He focuses on privacy-preserving, locally run AI, and is currently building open-source medical imaging AI projects in Python.</p>
+          <div class="about-copy prose">
+            <p class="about-lead">He trained a MobileNetV3-Small from ImageNet weights on PneumoniaMNIST, the public 224×224 pediatric chest X-ray set (CC BY 4.0). On the official test split — 624 films, unused when the epoch and the threshold were chosen — a pneumonia cutoff of 0.50 reaches accuracy 0.947, sensitivity 0.974, specificity 0.902, and ROC-AUC 0.985.</p>
+            <p>The splits are the published ones: 4,708 training films (1,214 normal, 3,494 pneumonia), 524 validation, and 624 test. MedMNIST had center-cropped each film to the short side and resized it. He kept that crop, did not flip films left to right, and did not resample the classes. About three quarters of the training films are pneumonia, so the loss weights a normal film higher, about 1.94 against 0.67.</p>
+            <p>Grad-CAM for the pneumonia class is a 7×7 grid stretched over the film: a check on where the score moved, not a diagnosis. The same path is in a Colab notebook in the public repository, next to the checkpoint and the test figures. It is a learning project, not a medical device, and not a claim of a career in machine-learning engineering.</p>
+            <p>He also built an on-premises prototype that processed about 1,500 exams before that program was cancelled. Under both efforts is the systems work: he administers radiology and cardiology PACS, including Merge PACS, across about 80 hospitals.</p>
+            <p class="about-interests">Away from the archive: ceramics and raku firing, including a kiln he is converting to gas, plus travel and strength training.</p>
           </div>
+          <aside class="about-facts" aria-label="Highlights">
+            <h3>From the test set</h3>
+            <dl>
+              <div>
+                <dt>Accuracy</dt>
+                <dd>0.947</dd>
+              </div>
+              <div>
+                <dt>Sensitivity</dt>
+                <dd>0.974</dd>
+              </div>
+              <div>
+                <dt>Specificity</dt>
+                <dd>0.902</dd>
+              </div>
+              <div>
+                <dt>ROC-AUC</dt>
+                <dd>0.985</dd>
+              </div>
+              <div>
+                <dt>Test films</dt>
+                <dd>624</dd>
+              </div>
+              <div>
+                <dt>PACS</dt>
+                <dd>About 80 hospitals</dd>
+              </div>
+              <div>
+                <dt>On-prem run</dt>
+                <dd>About 1,500 exams</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </div>
     </section>

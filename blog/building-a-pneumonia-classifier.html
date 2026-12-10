@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building a pneumonia classifier with open data — Tom Perry</title>
+  <meta name="description" content="Sample post. A placeholder walkthrough of an open-data pediatric chest X-ray classifier. Not for clinical use.">
+  <meta name="author" content="Tom Perry">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0c1e30">
+  <link rel="canonical" href="https://tomperry507.github.io/blog/building-a-pneumonia-classifier.html">
+  <meta property="og:title" content="Building a pneumonia classifier with open data">
+  <meta property="og:description" content="Sample post. A placeholder walkthrough of an open-data pediatric chest X-ray classifier.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tomperry507.github.io/blog/building-a-pneumonia-classifier.html">
+  <meta property="og:image" content="https://tomperry507.github.io/assets/og.png">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="blog.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <noscript>
+    <style>
+      @media (max-width: 800px) {
+        .site-nav { display: flex !important; flex-direction: column; flex-basis: 100%; }
+        .nav-toggle { display: none !important; }
+      }
+    </style>
+  </noscript>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M8 5h6M5 8v6M24 5h-6M27 8v6M8 27h6M5 24v-6M24 27h-6M27 24v-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          <circle class="mark-dot" cx="16" cy="16" r="2.15"/>
+        </svg>
+        <span>Tom Perry</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../#about">About</a>
+        <a href="../#work">Work</a>
+        <a href="../#resume">Resume</a>
+        <a href="./" aria-current="page">Blog</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="12" y2="12"/>
+          <line x1="4" x2="20" y1="6" y2="6"/>
+          <line x1="4" x2="20" y1="18" y2="18"/>
+        </svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="blog-page" tabindex="-1">
+    <article class="wrap">
+      <p class="back-link-wrap"><a class="back-link" href="./">Back to the blog</a></p>
+      <header class="post-header">
+        <h1 class="post-title">Building a pneumonia classifier with open data</h1>
+        <p class="post-meta article-meta"><time datetime="2026-12-10">December 10, 2026</time> · 2 min read · <span class="sample-flag">Sample</span></p>
+        <p class="sample-banner">Sample post. Placeholder writing for the blog template, not a finished article and not medical advice.</p>
+      </header>
+      <div class="post-body">
+        <p>This sketch uses a public pediatric chest X-ray set and a small pretrained network. The finished numbers live in the repository. Nothing here is a clinical result.</p>
+        <h2>A public set, not a hospital archive</h2>
+        <p>PneumoniaMNIST, the 224×224 release, is the dataset. MedMNIST already center-cropped each film and collapsed bacterial and viral pneumonia into one label. The published splits stay as published.</p>
+        <ul>
+          <li>Train, validation, and test stay in the folders the benchmark shipped.</li>
+          <li>The test split is not used to pick the epoch or the decision threshold.</li>
+          <li>No hospital archive is attached to the loader.</li>
+        </ul>
+        <h2>What the training step is doing</h2>
+        <p>MobileNetV3-Small starts from ImageNet weights. A new two-class layer replaces the photograph classifier. One phase trains that layer. A second phase also updates the last visual blocks, at a lower learning rate.</p>
+        <pre><code># Sample only. Not the training script, and not for clinical use.
+images, labels = load_public_split("pneumoniamnist")
+model = mobilenet_v3_small(weights="imagenet")
+model.fit(images, labels)  # placeholder call</code></pre>
+        <h3>What not to flip</h3>
+        <p>On a displayed chest radiograph the heart sits to one side. A left-right flip invents anatomy the model can memorize. Small shifts and a few degrees of rotation are enough.</p>
+        <h2>A figure, so the template has one</h2>
+        <figure>
+          <img src="../assets/figures/gradcam_examples.png" width="1267" height="379" alt="Four pediatric chest X-ray examples with Grad-CAM heatmaps. This sample post uses the portfolio figure; it is not a clinical read.">
+          <figcaption>Sample figure from the portfolio project: Grad-CAM examples. The bright region is a coarse grid, not an outline of disease. Not for clinical use.</figcaption>
+        </figure>
+        <blockquote>
+          <p>A heatmap is not a diagnosis. If the caption does not say that, the template is unfinished.</p>
+        </blockquote>
+        <h2>Still to replace</h2>
+        <p>When this sample becomes a real note, copy the held-out metrics from the run rather than retyping them from memory. The repository README already prints the test table.</p>
+        <ol>
+          <li>Point at the official test count and the threshold.</li>
+          <li>Say how the rarer class was weighted, instead of claiming the set was balanced.</li>
+          <li>Link the Colab notebook that reruns the path.</li>
+        </ol>
+      </div>
+      <nav class="post-pager" aria-label="More posts">
+        <a class="pager-link" href="why-on-prem-ai-matters.html">
+          <span class="pager-label">Previous</span>
+          <span class="pager-title">Why on-prem AI matters in radiology</span>
+        </a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Tom Perry</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+  <script src="blog.js" defer></script>
+</body>
+</html>

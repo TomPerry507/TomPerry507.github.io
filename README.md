@@ -32,7 +32,7 @@ The site is dark only. There is no theme control.
 One file holds the public contact details.
 
 - `email` — leave `""` and the page says “Available on request.” Set a real address you control, such as `"you@example.com"`, and that row becomes a `mailto:` link. There is no form and no backend.
-- `linkedin` — leave `""` to hide the row. Set a full URL, such as `"https://www.linkedin.com/in/your-handle"`, to show it.
+- `linkedin` — `https://www.linkedin.com/in/thomas-c-perry-jr/`. Leave `""` to hide the row.
 - `github` — profile URL. The header does not use this; the contact list does.
 - `resume` — path to the PDF, relative to the site root. The default is `assets/resume.pdf`.
 
